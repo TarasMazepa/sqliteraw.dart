@@ -27,6 +27,17 @@ Exploratory scratchpad for backlog ideas, investigative spikes, architectural in
     - [ ] Which persistence does web need beyond in-memory (OPFS / IndexedDB VFS), and is it in scope for a first cut?
     - [ ] Does adopting the forked `ffigen` from #88 make generating web bindings from the same headers practical?
 
+- [ ] **3. One Sample Shared Between Dart CLI and Flutter (Native + Web)**
+  - **Idea**: Have a single, realistic "open database" walkthrough (open, create table, insert, update, delete, select, close) that runs unchanged from the Dart sample and the Flutter app on every platform, including web, instead of the current version-print stubs.
+  - **Context**: Originated from PR [#85](https://github.com/TarasMazepa/sqliteraw.dart/pull/85) (branch `feature/unified-sample`), opened 2026-07-11 and stacked on #84's `feature/wasm-web`; it never targeted `main` and is blocked on the web support captured in ToLook 2 (from #84, converted via #129). [#88](https://github.com/TarasMazepa/sqliteraw.dart/pull/88) (forked `ffigen`/`ffi`) may change the binding surface the sample is written against.
+  - **Investigation**:
+    - *Prior Art*: The prototype moved the walkthrough into `sample/dart/lib/open_database_example.dart`, which picks `_native.dart` or `_web.dart` via a conditional import (`if (dart.library.ffi)`) and returns the output as `Future<List<String>>`. The Flutter app path-depends on `sample/dart` and renders the lines in a `FutureBuilder`, replacing its duplicated `sample_flutter.dart`; the Dart CLI entry point was deleted.
+    - *Friction*: "Shared" was only the entry point — the native and web bodies are two ~150-line near-copies because the web API (`SqliterawWeb`, camelCase methods, fixed handle `0` for db/statement, `sqlite3OpenMemdb`) differs from the FFI one (pointers, `calloc`, `toNativeUtf8`). Every sample change must be made twice, and the samples end up documenting the API divergence rather than hiding it. Depending on a sample package from the Flutter app also pulls `ffi` into its main dependencies and couples two samples meant to be independent; dropping `bin/dart.dart` leaves the Dart sample without a runnable entry point.
+    - *Candidate Options*: (a) Wait for web to expose the same raw `sqlite3_*` surface as native (ToLook 2, option a), then write the walkthrough once against `package:sqliteraw/sqliteraw.dart` with no conditional import. (b) Keep per-platform files but put a tiny shared helper layer (open/exec/query returning Dart values) in the sample so only the helpers diverge, not the walkthrough. (c) Leave the samples separate and add the walkthrough as an `example/` per package, accepting duplication.
+    - [ ] Is the walkthrough worth landing for native only now (keeping `bin/` runnable), with web added once ToLook 2 settles?
+    - [ ] Should the Flutter sample depend on the Dart sample package, or should shared sample code live in `sqliteraw/example/`?
+    - [ ] Should the sample use `prepare`/`bind` instead of string-interpolated SQL, so it doubles as a safe-usage example?
+
 ## Resolved Architectural Decisions
 
 *(No resolved architectural decisions recorded yet.)*
