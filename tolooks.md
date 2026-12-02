@@ -38,6 +38,17 @@ Exploratory scratchpad for backlog ideas, investigative spikes, architectural in
     - [ ] Should the Flutter sample depend on the Dart sample package, or should shared sample code live in `sqliteraw/example/`?
     - [ ] Should the sample use `prepare`/`bind` instead of string-interpolated SQL, so it doubles as a safe-usage example?
 
+- [ ] **4. Generate Bindings with a Forked `ffigen` ("ffigen-plus")**
+  - **Idea**: Generate the SQLite bindings with a fork of `ffigen` that only adds an option for more user-friendly FFI functions, while staying fully compatible with the official `package:ffi` so consumers see nothing non-standard.
+  - **Context**: Originated from PR [#88](https://github.com/TarasMazepa/sqliteraw.dart/pull/88) (branch `build-with-forked-ffigen`), opened 2026-07-22 and idle since 2026-07-25; it only switched the dependency to the fork, which carries no custom changes yet, so there was nothing to land and it no longer merges cleanly. Related open PRs: [#84](https://github.com/TarasMazepa/sqliteraw.dart/pull/84) (WASM web bindings, ToLook 2) and [#85](https://github.com/TarasMazepa/sqliteraw.dart/pull/85) (shared sample, ToLook 3), whose binding surface a friendlier generator would change.
+  - **Investigation**:
+    - *Approach Tried*: `ffigen` became a git dev dependency on `TarasMazepa/dart-lang-native` (`pkgs/ffigen`, unpinned `HEAD`, resolving to `21.0.1-wip`), with `publish_to: none` added and `ffi` bumped to 2.2.0. A first iteration also took `ffi` from the fork; per review that was reverted.
+    - *Know-How*: The fork is a generator-only change — `ffi` must stay the official pub.dev package so the generated code runs against what every consumer already has. A git dev dependency still makes `dart pub publish` refuse the package, hence the `publish_to: none` workaround that would block releasing `sqliteraw`. An unpinned git ref also makes binding regeneration non-reproducible, and the fork currently mirrors upstream, so the switch alone brings no benefit.
+    - *Direction*: Build the friendlier-function option in the fork first, then adopt it pinned to a commit or tag (or publish it as `ffigen_plus` on pub.dev, or upstream it as an `ffigen` option) so `sqliteraw` stays publishable. Generated bindings are committed, so the generator dependency never reaches consumers.
+    - [ ] What exactly should "user-friendly" functions look like (e.g. `String` in/out instead of `Pointer<Utf8>`, auto-freed allocations), and do they replace or sit beside the raw `sqlite3_*` symbols the package promises?
+    - [ ] Publish `ffigen_plus` to pub.dev, propose the option upstream to `ffigen`, or keep it as a pinned git dependency and drop publishing?
+    - [ ] Can the same generator produce the web (WASM) bindings from ToLook 2, so both targets share one generated surface?
+
 ## Resolved Architectural Decisions
 
 *(No resolved architectural decisions recorded yet.)*
