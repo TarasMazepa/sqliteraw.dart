@@ -109,7 +109,7 @@ packages:
     dependency: "direct dev"
     description:
       path: "pkgs/ffigen"
-      ref: "3168d460f46eb738a4a430f18765907c93059119"
+      ref: HEAD
       resolved-ref: "3168d460f46eb738a4a430f18765907c93059119"
       url: "https://github.com/TarasMazepa/dart-lang-native.git"
     source: git
