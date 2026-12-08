@@ -3585,18 +3585,18 @@ final class fts5_api extends ffi.Struct {
       xFindTokenizer_v2;
 }
 
-const String SQLITE_VERSION = '3.54.1';
+const String SQLITE_VERSION = '3.55.0';
 
-const int SQLITE_VERSION_NUMBER = 3054001;
+const int SQLITE_VERSION_NUMBER = 3055000;
 
 const String SQLITE_SOURCE_ID =
-    '2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76';
+    '2026-12-07 14:18:39 c63252be05c68d554991a6c822b67595ea358916c16f2c27d1c611000e56a985';
 
-const String SQLITE_SCM_BRANCH = 'branch-3.54';
+const String SQLITE_SCM_BRANCH = 'trunk';
 
-const String SQLITE_SCM_TAGS = 'release version-3.54.1';
+const String SQLITE_SCM_TAGS = 'release major-release version-3.55.0';
 
-const String SQLITE_SCM_DATETIME = '2026-10-16T14:45:20.546Z';
+const String SQLITE_SCM_DATETIME = '2026-12-07T14:18:39.794Z';
 
 const int SQLITE_OK = 0;
 
@@ -3655,6 +3655,8 @@ const int SQLITE_NOTADB = 26;
 const int SQLITE_NOTICE = 27;
 
 const int SQLITE_WARNING = 28;
+
+const int SQLITE_MOVED = 29;
 
 const int SQLITE_ROW = 100;
 
@@ -4134,7 +4136,9 @@ const int SQLITE_DBCONFIG_ENABLE_COMMENTS = 1022;
 
 const int SQLITE_DBCONFIG_FP_DIGITS = 1023;
 
-const int SQLITE_DBCONFIG_MAX = 1023;
+const int SQLITE_DBCONFIG_VDBE_TRACE = 1024;
+
+const int SQLITE_DBCONFIG_MAX = 1024;
 
 const int SQLITE_SETLK_BLOCK_ON_CONNECT = 1;
 
@@ -4245,6 +4249,8 @@ const int SQLITE_LIMIT_PARSER_DEPTH = 12;
 const int SQLITE_LIMIT_SCHEMA = 13;
 
 const int SQLITE_LIMIT_TRIGGER_STEPS = 14;
+
+const int SQLITE_LIMIT_CTES = 15;
 
 const int SQLITE_PREPARE_PERSISTENT = 1;
 
@@ -4450,7 +4456,11 @@ const int SQLITE_TESTCTRL_USELONGDOUBLE = 34;
 
 const int SQLITE_TESTCTRL_ATOF = 34;
 
-const int SQLITE_TESTCTRL_LAST = 34;
+const int SQLITE_TESTCTRL_EXPIRE_STMTS = 35;
+
+const int SQLITE_TESTCTRL_FP_DIGITS = 36;
+
+const int SQLITE_TESTCTRL_LAST = 36;
 
 const int SQLITE_COPY = 0;
 
