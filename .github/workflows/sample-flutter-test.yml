@@ -15,10 +15,15 @@ jobs:
       - id: get-flutter-version
         run: echo "flutter_version=$(cat FLUTTER_VERSION)" >> $GITHUB_OUTPUT
 
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ steps.get-flutter-version.outputs.flutter_version }}
-          channel: master
+      # flutter-actions/setup-flutter installs only from official release
+      # archives, and Flutter publishes none for linux arm64, so install the
+      # SDK from git at the pinned version tag instead.
+      - name: Install Flutter from git
+        env:
+          FLUTTER_VERSION: ${{ steps.get-flutter-version.outputs.flutter_version }}
+        run: |
+          git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
 
       - run: |
           sudo apt-get update
@@ -45,9 +50,11 @@ jobs:
       - id: get-flutter-version
         run: echo "flutter_version=$(cat FLUTTER_VERSION)" >> $GITHUB_OUTPUT
 
-      - uses: subosito/flutter-action@v2
+      - uses: flutter-actions/setup-flutter@v4
         with:
-          flutter-version: ${{ steps.get-flutter-version.outputs.flutter_version }}
+          cache: true
+          cache-sdk: true
+          version: ${{ steps.get-flutter-version.outputs.flutter_version }}
           channel: stable
 
       - run: |
