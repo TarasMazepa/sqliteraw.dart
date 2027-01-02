@@ -38,6 +38,13 @@ Exploratory scratchpad for backlog ideas, investigative spikes, architectural in
     - [ ] Should the Flutter sample depend on the Dart sample package, or should shared sample code live in `sqliteraw/example/`?
     - [ ] Should the sample use `prepare`/`bind` instead of string-interpolated SQL, so it doubles as a safe-usage example?
 
+- [ ] **4. Pin Forked `ffigen` Git Ref**
+  - **Idea**: Pin the `ffigen` git `dev_dependency` in `sqliteraw/pubspec.yaml` to a specific commit or tag on `TarasMazepa/dart-lang-native` once active work on the fork begins.
+  - **Context**: PR [#88](https://github.com/TarasMazepa/sqliteraw.dart/pull/88) intentionally leaves `ref` unpinned (`HEAD`) while the fork is not actively developed so it can drift with upstream changes.
+  - **Investigation**:
+    - [ ] Pin `ref:` in `sqliteraw/pubspec.yaml` to a stable commit SHA or tag once custom `ffigen` changes are introduced.
+    - [ ] Consider publishing the fork (e.g., as `ffigen_plus`) or upstreaming the option to `ffigen` so `sqliteraw` does not rely on a git dev dependency long-term.
+
 ## Resolved Architectural Decisions
 
 *(No resolved architectural decisions recorded yet.)*
